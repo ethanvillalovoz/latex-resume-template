@@ -1,5 +1,5 @@
 %-------------------------
-% Academic CV in LaTeX
+% CV in Latex
 % Author : Ethan Villalovoz
 % Based off of: https://www.stat.berkeley.edu/~paciorek/computingTips/Latex_template_creating_CV_.html
 % License : MIT
@@ -10,8 +10,6 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[dvipsnames]{xcolor}
 
-\definecolor{cvblue}{HTML}{0a5994}
-\urlstyle{same}
 \hypersetup{
   pdftitle={Ethan Villalovoz - Academic CV},
   pdfauthor={Ethan Villalovoz},
@@ -19,17 +17,38 @@
   pdfkeywords={robot learning, human-robot interaction, machine learning, academic CV}
 }
 
+\definecolor{cvblue}{HTML}{0a5994}
+\definecolor{cvOrange}{HTML}{ff6602}
+
+
 \oddsidemargin -.5in
 \evensidemargin -.5in
 \textwidth=6.0in
 \itemsep=0in
 \parsep=0in
+% if using pdflatex:
+%\setlength{\pdfpagewidth}{\paperwidth}
+%\setlength{\pdfpageheight}{\paperheight}
+
+\newenvironment{list1}{
+  \begin{list}{\ding{113}}{%
+      \setlength{\itemsep}{0in}
+      \setlength{\parsep}{0in} \setlength{\parskip}{0in}
+      \setlength{\topsep}{0in} \setlength{\partopsep}{0in}
+      \setlength{\leftmargin}{0.17in}}}{\end{list}}
+\newenvironment{list2}{
+  \begin{list}{$\bullet$}{%
+      \setlength{\itemsep}{0in}
+      \setlength{\parsep}{0in} \setlength{\parskip}{0in}
+      \setlength{\topsep}{0in} \setlength{\partopsep}{0in}
+      \setlength{\leftmargin}{0.2in}}}{\end{list}}
+
 
 \begin{document}
 
 %-----------------------------------------------------------------
 
-\name{\makebox[\textwidth]{Ethan Villalovoz \hfill \normalfont\normalsize\it (Last Updated: July 2026)}}
+\name{\makebox[\textwidth]{Ethan Villalovoz \hfill \normalfont\normalsize\it (Last Updated: September 2026)}}
 
 %-----------------------------------------------------------------
 
@@ -44,150 +63,129 @@ Sacramento, California, United States & {\it Links:} \href{https://ethanvillalov
 %-----------------------------------------------------------------
 
 \section{\sc Research Interests}
-Robot learning and human--robot interaction, with interests in robot policy learning, reward learning, uncertainty-aware interaction, and aligning robot behavior with human intent under ambiguity.
+Embodied intelligence, robot learning, and human–robot interaction.
 
 %-----------------------------------------------------------------
 
 \section{\sc Education}
 
 \begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{Georgia Institute of Technology} & \textbf{Jan 2026 -- May 2028} \\
-\emph{M.S. in Computer Science}, Computational Perception and Robotics & GPA: 4.0/4.0 \\
+\textbf{Georgia Institute of Technology} & \\
+\emph{M.S. in Computer Science} (GPA: 4.0/4.0) & \textbf{Jan 2026 -- May 2028} \\
 \end{tabularx}
 
 \begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{Washington State University} & \textbf{Aug 2021 -- May 2025} \\
-\emph{B.S. in Computer Science}, Minor in Mathematics & GPA: 3.94/4.0 \\
+\textbf{Washington State University} & \\
+\emph{B.S. in Computer Science} (GPA: 3.94/4.0) & \textbf{Aug 2021 -- May 2025} \\
 \end{tabularx}
 
 %-----------------------------------------------------------------
 
-\section{\sc Preprints}
+\section{\sc Research Experience}
 
-\begin{tabularx}{\textwidth}{@{}l X@{}}
-[P1] &
-\href{https://arxiv.org/abs/2512.15076}{\textcolor{cvblue}{\textbf{An Exploratory Study of Bayesian Prompt Optimization for Test-Driven Code Generation with Large Language Models}}}. \\
-& S. Tomar, A. Deshwal, \underline{E. Villalovoz}, M. Fazzini, H. Cai, J.R. Doppa. \\
-& \emph{arXiv:2512.15076}, 2025. \\
+% ---------- Washington State University ----------
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\textbf{Washington State University}, Pullman, WA & \\
+\emph{Undergraduate Research Assistant} & \textbf{Jan 2024 -- May 2025} \\
 \end{tabularx}
+Collaborated with Profs. \href{https://eecs.wsu.edu/~jana/}{\textcolor{cvblue}{Janardhan Rao Doppa}} and \href{https://chapering.github.io/}{\textcolor{cvblue}{Haipeng Cai}} on \emph{Bayesian prompt optimization} to improve the correctness of LLM-generated code. Implemented evaluation pipelines and reproducible benchmarking experiments.
+
+% ---------- Carnegie Mellon University ----------
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\textbf{Carnegie Mellon University}, Pittsburgh, PA & \\
+\emph{Robotics Institute Summer Scholar} & \textbf{Jun 2024 -- Aug 2024} \\
+\end{tabularx}
+Collaborated with Profs. \href{https://hennyadmoni.com/}{\textcolor{cvblue}{Henny Admoni}} and \href{https://www.cs.cmu.edu/~reids/}{\textcolor{cvblue}{Reid Simmons}} on \emph{robot learning from human feedback}. Developed a Bayesian reward-learning system that combines state corrections with clarification questions to infer human preferences in simulation.
+
+% ---------- Oregon State University ----------
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\textbf{Oregon State University}, Corvallis, OR & \\
+\emph{NSF REU Fellow} & \textbf{Jun 2022 -- Aug 2022} \\
+\end{tabularx}
+Collaborated with Prof. \href{https://www.charismarobotics.com/}{\textcolor{cvblue}{Heather Knight}} on \emph{expressive multi-robot motion} and its influence on human perception. Designed geometric motion primitives and built Python tools for configuring robot formations. Published at IROS 2023.
 
 %-----------------------------------------------------------------
+
+\section{\sc Professional Experience}
+
+% ---------- Microsoft ----------
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\textbf{Microsoft}, Redmond, WA & \\
+\emph{Software Engineer Intern} & \textbf{May 2026 -- Jul 2026} \\
+\end{tabularx}
+Worked with \href{https://www.linkedin.com/in/vechamk/}{\textcolor{cvblue}{Karunakar Vecham}} on \emph{AI agents for enterprise financial workflows}. Built a C\#/.NET agent prototype integrating enterprise APIs and evaluated its tool use, cost, and reliability. Improved performance and remediated security vulnerabilities in production applications.
+
+% ---------- Google ----------
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\textbf{Google}, Sunnyvale, CA & \\
+\emph{Software Engineering Intern (STEP)} & \textbf{May 2023 -- Aug 2023} \\
+\end{tabularx}
+\begingroup
+\setlength{\emergencystretch}{1em}
+Worked with \href{https://www.linkedin.com/in/aruntejch/}{\textcolor{cvblue}{Arun Tej Chennadi}} and \href{https://www.linkedin.com/in/paul-valdez/}{\textcolor{cvblue}{Paul Valdez}} on \emph{scalable database analytics}. Developed C++/SQL jobs and dashboards to automate reporting of queue metrics. Optimized data sampling to collect statistics across the full dataset.
+\par
+\endgroup
+
+%-----------------------------------------------------------------
+
+\section{\sc Teaching Experience}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\textbf{Georgia Institute of Technology}, Atlanta, GA & \\
+\emph{Graduate Assistant} & \textbf{Fall 2026} \\
+\end{tabularx}
+TA for \emph{CS 8803 O27: Computer Graphics in the AI Era} w/ Prof. \href{https://faculty.cc.gatech.edu/~bozhu/}{\textcolor{cvblue}{Bo Zhu}}. Covering NeRF, 3D Gaussian splatting, differentiable rendering, and world models. \hfill\href{https://cgai-gatech.vercel.app/}{\textcolor{cvblue}{\small\texttt{[Site]}}}
+
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\textbf{Washington State University}, Pullman, WA & \\
+\emph{Undergraduate Teaching Assistant} & \textbf{Spring 2025} \\
+\end{tabularx}
+TA for \emph{CPT S 315: Introduction to Data Mining} w/ Prof. \href{https://honghaow.me/}{\textcolor{cvblue}{Honghao Wei}}. Covered data preprocessing, frequent pattern mining, recommendation systems, classification, and clustering. Gave guest lectures on practical machine learning and Python libraries for course projects.
+
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\textbf{Washington State University} (continued) & \\
+\emph{Undergraduate Teaching Assistant} & \textbf{Fall 2024} \\
+\end{tabularx}
+TA for \emph{CPT S 350: Design and Analysis of Algorithms} w/ Prof. \href{https://eecs.wsu.edu/~zdang/}{\textcolor{cvblue}{Zhe Dang}}. Covered divide and conquer, dynamic programming, greedy algorithms, graph algorithms, and complexity analysis. Oversaw the course's Python graph-search project.
+
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\emph{Undergraduate Teaching Assistant} & \textbf{Fall 2023} \\
+\end{tabularx}
+TA for \emph{CPT S 355: Programming Language Design} w/ Prof. \href{https://www.wpi.edu/people/faculty/sarslanay}{\textcolor{cvblue}{Sakire Arslan Ay}}. Covered programming paradigms, type checking, scoping, closures, and interpreter design. Guided students through programming assignments in Haskell and Python.
+
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\emph{Undergraduate Teaching Assistant} & \textbf{Fall 2022} \\
+\end{tabularx}
+TA for \emph{CPT S 121: Program Design and Development in C} w/ Prof. \href{https://school.eecs.wsu.edu/directory/wsu-profile/aofallon/}{\textcolor{cvblue}{Andrew O'Fallon}}. Covered control flow, functions, arrays, pointers, recursion, and debugging. Led programming labs and held office hours.
+
+%-----------------------------------------------------------------
+
+\section{\sc Honors}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\emph{Generation Google Scholarship} & {2023} \\
+\emph{\href{https://www.hsf.net/scholarship/}{\textcolor{cvblue}{Hispanic Scholarship Fund Scholar}}} & {2022, 2023} \\
+\end{tabularx}
 
 \section{\sc Conference Publications}
 
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 [C1] &
-\href{https://ethanvillalovoz.com/data/research/2023_OSU_Social_Triangles_and_Aggressive_Lines/2023_IROS_Social_Triangles_Agressive_Lines_bacula.pdf}{\textcolor{cvblue}{\textbf{Social Triangles and Aggressive Lines: Multi-Robot Formations Impact}}}
+\textbf{Social Triangles and Aggressive Lines: Multi-Robot Formations Impact}
 
-\href{https://ethanvillalovoz.com/data/research/2023_OSU_Social_Triangles_and_Aggressive_Lines/2023_IROS_Social_Triangles_Agressive_Lines_bacula.pdf}{\textcolor{cvblue}{\textbf{Navigation and Approach}}}. \\
+\textbf{Navigation and Approach}. \\
 & A. Bacula, \underline{E. Villalovoz}, D. Flynn, A. Mehta, H. Knight. \\
-& \emph{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 2023. \\
+& \emph{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 2023. \hfill\href{https://ethanvillalovoz.com/data/research/2023_OSU_Social_Triangles_and_Aggressive_Lines/2023_IROS_Social_Triangles_Agressive_Lines_bacula.pdf}{\textcolor{cvblue}{\small\texttt{[PDF]}}} \\
 \end{tabularx}
 
 %-----------------------------------------------------------------
 
-\section{\sc Experience}
+\section{\sc Pre-prints}
 
-% ---------- Georgia Institute of Technology ----------
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{Georgia Institute of Technology}, Atlanta, Georgia, United States & \textbf{Feb 2026 -- Present} \\
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+[P1] &
+\textbf{An Exploratory Study of Bayesian Prompt Optimization for Test-Driven Code Generation with Large Language Models}. \\
+& S. Tomar, A. Deshwal, \underline{E. Villalovoz}, M. Fazzini, H. Cai, J.R. Doppa. \\
+& \emph{arXiv:2512.15076}, 2025. \hfill\href{https://arxiv.org/pdf/2512.15076}{\textcolor{cvblue}{\small\texttt{[PDF]}}} \\
 \end{tabularx}
-\emph{Graduate Student Researcher}, Advised by \href{https://animesh.garg.tech/}{\textcolor{cvblue}{Animesh Garg}} \\
-Developing a video-to-action robot policy learning framework coupling WAN 2.2 video diffusion with action flow matching; building PyTorch/Hydra pipelines for LIBERO rollouts and ablations.
-
-% ---------- Microsoft ----------
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{Microsoft}, Redmond, Washington, United States & \textbf{May 2026 -- Present} \\
-\end{tabularx}
-\emph{Software Engineer Intern}, Advised by \href{https://www.linkedin.com/in/vechamk/}{\textcolor{cvblue}{Karunakar Vecham}} \\
-Building a multi-agent workflow system that integrates agent orchestration into an internal cloud platform.
-
-% ---------- Washington State University ----------
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{Washington State University}, Pullman, Washington, United States & \textbf{Jan 2024 -- May 2025} \\
-\end{tabularx}
-\emph{Undergraduate Research Assistant}, Advised by \href{https://eecs.wsu.edu/~jana/}{\textcolor{cvblue}{Janardhan Rao (Jana) Doppa}} \\
-Implemented evaluation code and reproducible benchmarks for BODE-GEN, a Bayesian prompt-optimization method for test-driven LLM code generation across HumanEval+ tasks.
-
-% ---------- Carnegie Mellon University ----------
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{Carnegie Mellon University}, Pittsburgh, Pennsylvania, United States & \textbf{Jun 2024 -- Aug 2024} \\
-\end{tabularx}
-\emph{Robotics Institute Summer Scholar}, Advised by \href{https://hennyadmoni.com/}{\textcolor{cvblue}{Henny Admoni}} \\
-Developed a Bayesian reward-learning system for simulated household manipulation from state-correction and feature-clarification interactions.
-
-% ---------- Google ----------
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{Google}, Sunnyvale, California, United States & \textbf{May 2023 -- Aug 2023} \\
-\end{tabularx}
-\emph{Software Engineering Intern (STEP)}, Advised by \href{https://www.linkedin.com/in/aruntejch/}{\textcolor{cvblue}{Arun Tej Chennadi}}, \href{https://www.linkedin.com/in/paul-valdez/}{\textcolor{cvblue}{Paul Valdez}} \\
-Developed 5 C++/SQL analytics jobs for internal database queue metrics and dashboard tools supporting engineering data workflows.
-
-% ---------- Oregon State University ----------
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{Oregon State University}, Corvallis, Oregon, United States & \textbf{Jun 2022 -- Aug 2022} \\
-\end{tabularx}
-\emph{NSF REU Fellow}, Advised by \href{https://www.charismarobotics.com/}{\textcolor{cvblue}{Heather Knight}} \\
-Designed geometric motion primitives and Python/Tkinter tools for expressive formations in human-robot interaction research.
-
-%-----------------------------------------------------------------
-
-\section{\sc Awards \&\\ Honors} 
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{\href{https://research.google/programs-and-events/csrmp/}{\textcolor{cvblue}{CS Research Mentorship Program Scholar}}, Google Research} & {2023} \\
-\end{tabularx}
-Selected for a structured mentorship program supporting undergraduate pathways into computer science research.
-
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{\href{https://buildyourfuture.withgoogle.com/scholarships/generation-google-scholarship}{\textcolor{cvblue}{Generation Google Scholarship}}} & {2023} \\
-\end{tabularx}
-Awarded for academic performance, leadership, and commitment to diversity, equity, and inclusion in computing.
-
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{\href{https://marc.wsu.edu/}{\textcolor{cvblue}{NIH MARC Scholar}} - National Institutes of Health (T34)} & {2023 -- 2025} \\
-\end{tabularx}
-Selected for a two-year NIH-funded undergraduate research training program supporting scientific research, leadership development, and graduate-school preparation.
-
-%-----------------------------------------------------------------
-
-\section{\sc Teaching}
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{CPT\_S 315: Introduction to Data Mining} & {Spring 2025} \\
-\emph{Undergraduate Teaching Assistant}, Washington State University &  \\
-\end{tabularx}
-
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{CPT\_S 350: Design and Analysis of Algorithms} & {Fall 2024} \\
-\emph{Undergraduate Teaching Assistant}, Washington State University &  \\
-\end{tabularx}
-
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{CPT\_S 355: Programming Language Design} & {Fall 2023} \\
-\emph{Undergraduate Teaching Assistant}, Washington State University &  \\
-\end{tabularx}
-
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{CPT\_S 121: Program Design and Development C/C++} & {Fall 2022} \\
-\emph{Undergraduate Teaching Assistant}, Washington State University &  \\
-\end{tabularx}
-
-%-----------------------------------------------------------------
-
-\section{\sc Outreach} 
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{WSU \href{https://marc.wsu.edu/}{\textcolor{cvblue}{MARC}} \& \href{https://mira.wsu.edu/}{\textcolor{cvblue}{MIRA Program}}} (Invited Talk) & {2025} \\
-\end{tabularx}
-Invited to speak with undergraduate researchers about graduate-school applications and strategies for pursuing research opportunities.
-
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{WSU \href{https://vcea.wsu.edu/student-success/}{\textcolor{cvblue}{VCEA}}} (College Ambassador) & {2022 -- 2024} \\
-\end{tabularx}
-Represented Voiland College to industry partners, alumni, and prospective students.
-
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\textbf{CMU \href{https://riss.ri.cmu.edu/robolaunch/}{\textcolor{cvblue}{RISS RoboLaunch}}} (Website Coordinator) & {2024} \\
-\end{tabularx}
-Updated the RoboLaunch website for a robotics outreach initiative featuring talks and interactive workshops.
 
 %-----------------------------------------------------------------
 

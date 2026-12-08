@@ -1,7 +1,7 @@
 %-------------------------
-% Universal Resume in Latex
-% Author : Ethan Villalovoz
-% Based off of: https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
 % License : MIT
 %------------------------
 
@@ -11,10 +11,11 @@
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{cvblue}{HTML}{0a5994}
 \usepackage{verbatim}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,allcolors=cvblue]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
@@ -23,16 +24,16 @@
 \ifPDFTeX
   \input{glyphtounicode}
   \pdfgentounicode=1
+  \pdfinterwordspaceon
 \fi
 
-\definecolor{cvblue}{HTML}{0a5994}
-\newcommand{\resumelink}[2]{\href{#1}{\textcolor{cvblue}{#2}}}
 \hypersetup{
   pdftitle={Ethan Villalovoz - Technical Resume},
   pdfauthor={Ethan Villalovoz},
   pdfsubject={Software engineering, AI/ML, robotics, and research experience},
   pdfkeywords={software engineering, machine learning, robotics, research, resume}
 }
+
 
 %----------FONT OPTIONS----------
 % sans-serif
@@ -45,12 +46,13 @@
 % \usepackage{CormorantGaramond}
 % \usepackage{charter}
 
+
 \pagestyle{fancy}
-\fancyhf{}
+\fancyhf{} % clear all header and footer fields
 \fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\setlength{\footskip}{8pt}
+\setlength{\footskip}{5pt}
 
 % Adjust margins
 \addtolength{\oddsidemargin}{-0.5in}
@@ -67,163 +69,154 @@
 
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
+  \vspace{-6pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
 %-------------------------
 % Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
+\newcommand{\resumeItem}[1]{%
+  \item\small #1\par\vspace{-2pt}%
 }
 
-\newcommand{\resumeSubheading}[4]{
+\newcommand{\resumeSubheading}[5][-7pt]{
   \vspace{-2pt}\item
     \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textbf{#2} \\
-      {\small#3} & {\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+      \textbf{#2} & #3 \\
+      \textup{\small#4} & \textup{\small #5} \\
+    \end{tabular*}\vspace{#1}
 }
 
-\newcommand{\resumeSubSubheading}[2]{
-    \item
-    \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
-      {\small#1} & {\small #2} \\
-    \end{tabular*}\vspace{-7pt}
+
+% Align each education row independently so long degrees do not push dates off the page.
+\newcommand{\resumeEducationSubheading}[5][-7pt]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      \multicolumn{2}{@{}l@{}}{\makebox[\linewidth][l]{\textbf{#2}\hfill #3}} \\
+      \multicolumn{2}{@{}l@{}}{\makebox[\linewidth][l]{\textup{\small#4}\hfill\textup{\small #5}}} \\
+    \end{tabular*}\vspace{#1}
 }
+
+% Repository names match school/company names; descriptions and PR links stay small.
+\newcommand{\resumeRepositoryName}[1]{\textbf{\normalsize #1}}
 
 \newcommand{\resumeProjectHeading}[2]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
+    \vspace{-2pt}\item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
     \end{tabular*}\vspace{-7pt}
 }
 
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+
+% Named project headings use the same title size as schools, companies, and repositories.
+\newcommand{\resumeNamedProjectHeading}[2]{
+    \vspace{-2pt}\item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      #1 & \small#2 \\
+    \end{tabular*}\vspace{-7pt}
+}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
 \newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.4em]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=\leftmarginii,itemsep=2pt,parsep=0pt]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 %-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 
 \begin{document}
 
 %----------HEADING----------
+
 \begin{center}
     {\Large \scshape Ethan Villalovoz} \\ \vspace{1pt}
-    {\small
-        \resumelink{tel:+15305581523}{(530) 558-1523} $|$
-        \resumelink{mailto:ethan.villalovoz@gmail.com}{ethan.villalovoz@gmail.com} $|$
-        \resumelink{https://www.linkedin.com/in/ethanvillalovoz/}{LinkedIn} $|$
-        \resumelink{https://github.com/ethanvillalovoz}{GitHub} $|$
-        \resumelink{https://ethanvillalovoz.com}{ethanvillalovoz.com}
-    }
+    \small \href{mailto:ethan.villalovoz@gmail.com}{ethan.villalovoz@gmail.com} $|$
+    \href{tel:+15305581523}{530-558-1523} $|$
+    \href{https://www.linkedin.com/in/ethanvillalovoz/}{LinkedIn} $|$
+    \href{https://github.com/ethanvillalovoz}{GitHub} $|$
+    \href{https://ethanvillalovoz.com/}{ethanvillalovoz.com}
 \end{center}
+
 
 %-----------EDUCATION-----------
 \section{Education}
   \resumeSubHeadingListStart
-
-    \resumeSubheading
+    \resumeEducationSubheading
       {Georgia Institute of Technology}{Expected May 2028}
-      {M.S. in Computer Science (Computational Perception \& Robotics) $|$ GPA: 4.0/4.0}{Atlanta, GA}
-
-    \resumeSubheading
-      {Washington State University, Honors College}{Aug 2021 -- May 2025}
-      {B.S. in Computer Science, Minor in Mathematics $|$ GPA: 3.94/4.0, Summa Cum Laude}{Pullman, WA}
-      \resumeItemListStart
-        \resumeItem{\textbf{Honors \& Awards:} CS Research Mentorship Program Scholar, Google Research; Generation Google Scholarship}
-      \resumeItemListEnd
-
+      {Master of Science in Computer Science (Computational Perception \& Robotics) $|$ GPA: 4.0/4.0}{Atlanta, GA}
+    \resumeEducationSubheading[-4.3pt]
+      {Washington State University}{Aug 2021 -- May 2025}
+      {Bachelor of Science in Computer Science, Minor in Mathematics $|$ GPA: 3.94/4.0}{Pullman, WA}
   \resumeSubHeadingListEnd
+
 
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
-
-    \resumeSubheading
-      {Georgia Institute of Technology}{Feb 2026 -- Present}
-      {Graduate Student Researcher}{Atlanta, GA}
-      \resumeItemListStart
-        \resumeItem{Adapting a \textbf{Wan2.2-TI2V-5B video-to-action codebase} to train and evaluate robot policies on \textbf{LIBERO} by adding dataset conversion, action normalization, and PyTorch/Hydra pipelines.}
-      \resumeItemListEnd
-
     \resumeSubheading
       {Microsoft}{May 2026 -- Jul 2026}
       {Software Engineer Intern}{Redmond, WA}
       \resumeItemListStart
-        \resumeItem{Built a C\#/.NET 10 proof-of-concept \textbf{AI agent for financial close} using Azure AI Foundry, Azure OpenAI, and GraphQL APIs, giving users one natural-language interface to investigate blockers across multiple applications.}
-        \resumeItem{Cut measured AI inference cost about \textbf{30$\times$} while matching GPT-5.4 tool-routing quality by benchmarking 7 Azure OpenAI models, selecting GPT-5.4-nano, curating its tools, and correcting routing failures with targeted instructions.}
-        \resumeItem{Increased agent throughput about \textbf{22$\times$ (0.5 to 11 requests/second)} by load-testing concurrency, tracing throttling to undersized Azure OpenAI capacity, and resizing the deployment with no observed throttling failures.}
-        \resumeItem{Resolved \textbf{22 security findings} across two production repositories, including preventing unauthorized file access across four C\# endpoints through layered path and permission validation backed by 67 tests.}
+        \resumeItem{Built and deployed a \textbf{C\#/.NET agent prototype} on Azure AI Foundry to investigate financial-close blockers through natural-language queries, correlating records from two GraphQL APIs in code; validated in Test/UAT.}
+        \resumeItem{Built a Python/PowerShell harness comparing 7 Azure OpenAI models on 36 tool-routing questions; cut measured \textbf{inference cost $\sim$30$\times$} at equivalent routing quality with a smaller model, a narrower tool set, and refined instructions.}
+        \resumeItem{Increased \textbf{agent throughput $\sim$22$\times$}, from 0.5 to 11 requests/second, in load tests by tracing throttling to undersized Azure OpenAI capacity and resizing the model deployment; observed no throttling failures.}
+        \resumeItem{Resolved 22 security findings across two production repositories; \textbf{hardened four C\# file endpoints} with layered path and permission checks against unauthorized access, backed by 67 targeted tests.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Washington State University}{Jan 2024 -- May 2025}
+      {Undergraduate Research Assistant}{Pullman, WA}
+      \resumeItemListStart
+        \resumeItem{Built a Python evaluation pipeline that \textbf{executed LLM-generated programs against functional-correctness tests} across 164 HumanEval+ tasks and 3 code-generation models.}
+        \resumeItem{Ran \href{https://arxiv.org/abs/2512.15076}{BODE-GEN} Bayesian prompt-search experiments, using \textbf{Gaussian processes} to guide a 256-dimensional embedding search and an auxiliary LLM to convert candidate embeddings into text prompts.}
+        \resumeItem{Evaluated BODE-GEN over 5 random seeds, using test results to guide prompt optimization and measuring \textbf{11--16 percentage-point gains over the OPRO baseline} in the share of tasks fully solved across 3 LLMs.}
       \resumeItemListEnd
 
     \resumeSubheading
       {Carnegie Mellon University}{Jun 2024 -- Aug 2024}
       {Robotics Institute Summer Scholar}{Pittsburgh, PA}
       \resumeItemListStart
-        \resumeItem{Developed a \textbf{Python Bayesian reward-learning simulation} for household robotics, modeling user preferences with hierarchical decision trees over object type, color, material, and placement.}
-        \resumeItem{Implemented an \textbf{interactive MDP} that updated beliefs from simulated object-placement corrections and follow-up feature questions, ranking the ground-truth preference model highest in a rollout.}
+        \resumeItem{Built a Python \textbf{reward-learning simulation for dishwasher loading}, using Bayesian updates over 12 candidate hierarchical decision trees to infer human placement preferences from state corrections.}
+        \resumeItem{Implemented questions about object type, color, and material that raised belief in the true model from $\sim$20\% after correction to $\sim$50\% after clarification, ranking it highest after the first object in a simulated rollout.}
       \resumeItemListEnd
 
     \resumeSubheading
       {Google}{May 2023 -- Aug 2023}
       {Software Engineering Intern (STEP)}{Sunnyvale, CA}
       \resumeItemListStart
-        \resumeItem{Developed and deployed \textbf{5 C++/SQL statistics-collection jobs} for pending queues in an internal database, replacing manual analysis with automated metric reporting.}
-        \resumeItem{Scaled statistics collection from \textbf{1\% to 100\% of the database in under 4 hours} by implementing incremental job sampling, reducing anticipated runtime by 66\%.}
+        \resumeItem{Developed 5 \textbf{C++/SQL jobs} to collect pending-queue statistics from an internal database, giving engineering teams data to inform CPU-cost optimization.}
+        \resumeItem{Used incremental job sampling to expand statistics collection from 1\% to 100\% of the target dataset, completing collection within \textbf{4 hours, 66\% below expected runtime}.}
+        \resumeItem{Built HTML dashboard features with SQL-like queries so internal teams could view job results in dynamic graphs and monitor live pending-queue statistics.}
       \resumeItemListEnd
-
   \resumeSubHeadingListEnd
 
-%-----------PROJECTS-----------
+\section{Selected Publications}
+  \resumeSubHeadingListStart
+    \resumeSubheading[-4.3pt]
+      {\href{https://ethanvillalovoz.com/data/research/2023_OSU_Social_Triangles_and_Aggressive_Lines/2023_IROS_Social_Triangles_Agressive_Lines_bacula.pdf}{Social Triangles and Aggressive Lines: Multi-Robot Formations Impact Navigation and Approach}}{}
+      {A. Bacula, \textbf{E. Villalovoz}, D. Flynn, A. Mehta, H. Knight. $|$ IEEE/RSJ IROS, 2023}{}
+  \resumeSubHeadingListEnd
+
 \section{Projects}
-    \resumeSubHeadingListStart
+  \resumeSubHeadingListStart
+    \resumeNamedProjectHeading{\href{https://github.com/mollyiverson/ACME10-HE-RAGApp}{\textbf{RAG Application Using Knowledge Graph and Vector Search}} {\small $|$ Python, React, FastAPI, FAISS}}{}
+    \resumeItemListStart
+      \resumeItem{Co-developed a RAG question-answering system with SentenceTransformers embeddings and FAISS semantic search over 769,770 Wikipedia/PDF text records, adding retrieved text and DBpedia context to GPT-4o-mini prompts.}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
 
-      \resumeProjectHeading
-          {\resumelink{https://knowledge-graph-rag.github.io/}{\textbf{Knowledge Graph RAG Assistant}} $|$ React, TypeScript, FastAPI, FAISS, DBpedia/SPARQL, OpenAI, Docker}{}
-          \resumeItemListStart
-            \resumeItem{Generated and indexed SentenceTransformer embeddings from \textbf{5GB+ of Wikipedia data} spanning \textbf{10{,}000+ articles} for a RAG assistant that answers questions using FAISS semantic search and DBpedia knowledge-graph context.}
-          \resumeItemListEnd
-
-    \resumeSubHeadingListEnd
-
-%-----------PUBLICATIONS-----------
-\section{Publications}
-  \begin{itemize}[leftmargin=0pt, label={}, itemsep=2pt]
-
-    \item \small{
-      \resumelink{https://arxiv.org/abs/2512.15076}{\textbf{An Exploratory Study of Bayesian Prompt Optimization for Test-Driven Code Generation with Large Language Models}}.
-      S. Tomar, A. Deshwal, \textbf{E. Villalovoz}, M. Fazzini, H. Cai, J. R. Doppa.
-      \emph{arXiv:2512.15076}, 2025.
-    }
-
-    \item \small{
-      \resumelink{https://ethanvillalovoz.com/data/research/2023_OSU_Social_Triangles_and_Aggressive_Lines/2023_IROS_Social_Triangles_Agressive_Lines_bacula.pdf}{\textbf{Social Triangles and Aggressive Lines: Multi-Robot Formations Impact Navigation and Approach}}.
-      A.~Bacula, \textbf{E.~Villalovoz}, D.~Flynn, A.~Mehta, H.~Knight.
-      \emph{IROS}, 2023.
-    }
-
-  \end{itemize}
-
-%-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0pt, label={}]
-
     \small{\item{
-     \textbf{Languages \& Scripting}{: Python, C/C++, C\#, SQL, TypeScript, JavaScript, Bash, PowerShell} \\
-     \textbf{AI/ML \& Robotics}{: PyTorch, Hugging Face Transformers, scikit-learn, NumPy, FAISS, OpenCV, ROS} \\
-     \textbf{Web/Backend}{: .NET, ASP.NET Core, GraphQL, React, Next.js, FastAPI, Flask, REST APIs} \\
-     \textbf{Cloud \& Tools}{: Microsoft Azure, Azure AI Foundry, Azure OpenAI, AWS, Docker, Git, GitHub Actions}
+     \textbf{Languages}{: Python, C++, TypeScript, JavaScript, SQL, Go, Java, Rust, C\#, CUDA C++, C, Bash} \\
+     \textbf{Frameworks/Libraries}{: PyTorch, Hugging Face Transformers, JAX, React, Next.js, FastAPI, Ray, OpenCV, ROS 2} \\
+     \textbf{Tools/Platforms}{: Linux, Docker, Kubernetes, Azure, AWS, Terraform, GitHub Actions, PostgreSQL, MLflow, MuJoCo}
     }}
-
  \end{itemize}
+
 
 %-------------------------------------------
 \end{document}

@@ -34,12 +34,14 @@ The templates are self-contained and do not require custom fonts.
 
 ## Build Locally
 
-Install TeX Live with `latexmk` and XeLaTeX, then:
+Install Python 3, Make, and TeX Live with `latexmk` and XeLaTeX. Run these commands in a shell.
 
 ```sh
 git clone https://github.com/ethanvillalovoz/latex-resume-template.git
 cd latex-resume-template
-python3 -m pip install -r requirements-dev.txt
+python3 -m venv .venv
+. .venv/bin/activate
+make install
 make check
 ```
 
@@ -52,7 +54,7 @@ make check
 - document-specific section markers
 - absence of Unicode replacement characters
 
-Regenerate the committed example PDFs and first-page previews after a visual change:
+Install Poppler for `pdftoppm` to regenerate the committed example PDFs and first-page previews after a visual change.
 
 ```sh
 make previews

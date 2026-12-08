@@ -4,14 +4,7 @@ Contributions should preserve readable typography, clean text extraction, and a 
 
 ## Setup
 
-Install TeX Live with XeLaTeX and `latexmk`, then:
-
-```sh
-git clone https://github.com/ethanvillalovoz/latex-resume-template.git
-cd latex-resume-template
-python3 -m pip install -r requirements-dev.txt
-make check
-```
+Follow [Build Locally](README.md#build-locally) to create a Python virtual environment, install the verification dependency, and run `make check`.
 
 ## Before A Pull Request
 
@@ -25,7 +18,7 @@ make check
 ## Scope
 
 - Keep template changes focused and generally useful.
-- Preserve the one-page contract for both resume files.
+- Preserve the one-page contract for both resume files and the CV starter.
 - Preserve the two-page example CV unless a pull request explicitly justifies a structural change.
 - Avoid optional fonts, shell escape, or platform-specific packages without a strong reason.
 - Do not include customized resumes with private contact details in issues or fixtures.
