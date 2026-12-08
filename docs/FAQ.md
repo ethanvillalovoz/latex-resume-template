@@ -10,7 +10,7 @@ Use XeLaTeX. CI pins TeX Live 2026 and compiles through `latexmk` with XeLaTeX. 
 
 ## Can I use Overleaf?
 
-Yes. Upload the repository ZIP, choose the relevant starter as the main document, and select XeLaTeX. Keep `res.cls` in the same directory as the academic CV source.
+Yes. Upload `resume-template.zip` or `cv-template.zip` from the latest release. Select XeLaTeX and compile `main.tex`. Keep `res.cls` beside `main.tex` in the CV project. See [the Overleaf instructions](../README.md#download-and-use-in-overleaf).
 
 ## Is the output ATS-friendly?
 
