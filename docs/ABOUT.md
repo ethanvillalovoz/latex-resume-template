@@ -40,7 +40,3 @@ Prefer:
 > Built five C++/SQL analytics jobs and scaled metric computation from 1% to full dataset coverage within four hours, reducing runtime by 66%.
 
 Avoid responsibility-only lines that could describe anyone on the team.
-
-## Evidence From Use
-
-The example format has accompanied interview opportunities across research labs, large technology companies, and robotics organizations. That observation does not establish that layout caused the outcomes; content, experience, timing, referrals, and role fit matter more. The record is documented in [Observed Interview Outcomes](COMPANIES.md) for transparency rather than as a guarantee.
