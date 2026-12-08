@@ -17,7 +17,7 @@ The starter includes education, experience, publications, projects, and skills b
 
 ## Academic CV
 
-The CV is a scholarly record, not an expanded resume. It introduces research direction first, then separates preprints and peer-reviewed publications before experience. Advisor names, teaching, awards, and outreach remain visible because they provide useful context for labs, fellowships, and graduate applications.
+The CV introduces research interests near the top and lists conference papers and preprints in separate sections. Advisor names, teaching, and honors provide context for labs, fellowships, and graduate applications.
 
 The left-margin section labels create a stable navigation column while the wider body column carries citations and research descriptions. Healthy page-two whitespace is preferable to padding the document with low-signal entries.
 
@@ -29,7 +29,7 @@ The left-margin section labels create a stable navigation column while the wider
 - PDF title, author, subject, and keyword metadata are explicit.
 - CI checks US Letter geometry, expected page counts, section markers, and extracted text.
 
-The resume does use alignment tables internally. What matters for downstream systems is the resulting PDF text order, which the verification script checks. ATS products still vary, so test the exact PDF you submit.
+The resume uses alignment tables internally. Automated checks verify non-empty extracted text and expected section markers. Inspect the extracted text's reading order before submitting, since ATS behavior varies.
 
 ## Writing Strong Content
 

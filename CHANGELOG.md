@@ -6,7 +6,8 @@ All notable changes to the template are documented here.
 
 ### Changed
 
-- Updated the technical resume example and rendered preview to the finalized universal resume.
+- Updated the technical resume and academic CV examples, PDFs, and previews from their Overleaf sources.
+- Documented local PDF verification in a Python virtual environment and the Poppler dependency for preview generation.
 
 ## [1.1.0] - 2026-07-11
 

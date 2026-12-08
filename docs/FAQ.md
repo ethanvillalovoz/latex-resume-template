@@ -42,7 +42,7 @@ Edit the `\hypersetup` block near the top of the chosen source. Replace title, a
 
 ## What does `make check` require?
 
-Install TeX Live with XeLaTeX and `latexmk`, then install `requirements-dev.txt`. The check compiles all examples and starters before running `scripts/verify_pdfs.py`.
+Follow [Build Locally](../README.md#build-locally) for the TeX Live and Python setup. The check compiles all examples and starters before running `scripts/verify_pdfs.py`.
 
 ## Can I delete the example personal information?
 
